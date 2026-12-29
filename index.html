@@ -68,7 +68,7 @@ th { font-weight: 400; }
 #win .tools .lit:focus-visible::before { outline-color: var(--on-ink); }
 #win #next:focus-visible::before { outline-color: var(--on-ink); outline-offset: -5px; }
 #win .lit, #win .lit:hover:not(:disabled) { background: transparent; border-color: transparent; }
-#win .lit:hover:not(:disabled) { --fill: var(--faint); }
+@media (hover: hover) { #win .lit:hover:not(:disabled) { --fill: var(--faint); } }
 .shine { position: absolute; inset: 0; z-index: 30; border-radius: var(--round); pointer-events: none; will-change: transform;
          background: radial-gradient(120% 60% at 22% -12%, rgba(255, 255, 255, 0.075), transparent 60%), radial-gradient(90% 90% at 50% 50%, transparent 62%, rgba(0, 0, 0, 0.42) 100%);
          box-shadow: inset 0 0 26px 4px rgba(0, 0, 0, 0.7), inset 0 0 3px 1px rgba(var(--rgb), 0.28), inset 0 2px 3px rgba(255, 255, 255, 0.16); }
@@ -94,7 +94,8 @@ h1 { margin: 0; font-family: 'Rubik Glitch', var(--font); font-weight: 400; font
 
 button { font: inherit; color: inherit; text-shadow: inherit; background: transparent; border: 1px solid var(--line); border-radius: var(--r);
          min-height: 44px; padding: 0 14px; cursor: pointer; text-transform: uppercase; letter-spacing: var(--ls); }
-button:hover:not(:disabled) { background: var(--faint); border-color: var(--ink); }
+/* only where there is a real pointer: on a touch screen a button would stay lit after a tap */
+@media (hover: hover) { button:hover:not(:disabled) { background: var(--faint); border-color: var(--ink); } }
 button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 button:disabled { cursor: default; }
 button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
@@ -103,7 +104,7 @@ button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 .bar { align-items: center; }
 .tools { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
 .tools button { min-height: 28px; padding: 0 10px; font-size: calc(13px * var(--k)); border-color: var(--on-ink); }
-#win .tools button:hover:not(:disabled) { --fill: var(--on-ink); color: var(--ink); }
+@media (hover: hover) { #win .tools button:hover:not(:disabled) { --fill: var(--on-ink); color: var(--ink); } }
 @media (pointer: coarse) { .tools button { min-height: 40px; } }
 
 /* ---------- statistics ---------- */
@@ -170,7 +171,7 @@ button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 .result.idle { visibility: hidden; }
 .verdict { margin: 0; flex: 1 1 auto; min-width: 0; padding: 10px 16px; letter-spacing: var(--ls); text-transform: uppercase; overflow-wrap: anywhere; }
 .result button { border: none; border-left: 2px solid var(--on-ink); border-radius: 0; flex: none; }
-#win .result button:hover:not(:disabled) { --fill: var(--on-ink); color: var(--ink); }
+@media (hover: hover) { #win .result button:hover:not(:disabled) { --fill: var(--on-ink); color: var(--ink); } }
 
 /* ---------- settings ---------- */
 .row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px 22px; }
@@ -504,6 +505,7 @@ button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
     phase: 'anim'                            // anim: the tube covers the game; play: a round; hold: the password is shown after a loss
   };
 
+  var touch = window.matchMedia && matchMedia('(pointer: coarse)').matches;
   var phone = false;                         // a narrow screen: another layout, see rebuild()
   var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   // Statistics: for every level the games, the wins and the wins by attempt; the current and the best run of wins.
@@ -639,11 +641,12 @@ button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
   function renderBar() {
     var l = stats.lv[st.level];
     cut($('score'), fill(phone ? T.shortScore : T.score, { l: LEVELS[st.level - 1].name, w: l.w, g: l.g }));
-    $('bar-name').hidden = phone && st.hud;
-    $('score').hidden = $('open-stats').hidden = $('settings').hidden = !st.hud;
-    $('open-help').hidden = !st.hud || phone;      // on a phone it is in the menu
+    var hud = st.hud || phone;                     // a phone has nothing to hide: all but the score is in the menu
+    $('bar-name').hidden = $('hud').hidden = $('open-help').hidden = phone;
+    $('score').hidden = $('open-stats').hidden = $('settings').hidden = !hud;
+    if (!hud) $('open-help').hidden = true;
     cut($('hud'), st.hud ? T.hide : T.show);
-    $('grid').classList.toggle('bare', !st.hud);   // the eyes with translations go away with the rest
+    $('grid').classList.toggle('bare', !hud);   // the eyes with translations go away with the rest
     reskin();
   }
 
@@ -846,23 +849,43 @@ button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 
   // Interference of an old TV set: the picture ripples line by line and gets snow and a light bar rolling down.
   // The frame of the terminal stays still. The callback runs when the picture is calm again.
+  // Touch screens and browsers by Apple hardly show the filter, so there every line of the picture is shifted on its own,
+  // the lines above and below by similar amounts, with a few torn ones; it also lasts longer, the screen is smaller.
+  var simple = touch || 'GestureEvent' in window;
+  function strips() {
+    var list = [[document.querySelector('h1')]], cells = $('grid').children;
+    for (var i = 0; i < cells.length; i++) { if (i % st.cols === 0) list.push([]); list[list.length - 1].push(cells[i]); }
+    var li = $('lines').children;
+    for (i = 0; i < li.length; i += 2) list.push([li[i], li[i + 1]]);
+    return list;
+  }
   function interfere(done) {
-    var deal = st.deal, last = 550, t0 = performance.now(), before = 0;
+    var deal = st.deal, last = simple ? 1000 : 550, t0 = performance.now(), before = 0;
     if (calm) { done(); return; }
     var snow = $('snow'), pen = snow.getContext('2d'), img = pen.createImageData(snow.width, snow.height), rgb = COLORS[st.color].split(',').map(Number);
     var wave = $('wave'), push = $('push');
-    $('win').classList.add('noisy'); $('sheet').classList.add('noisy');
+    var lines = simple ? strips() : [], phase = Math.random() * 6;
+    function shift(power) {
+      phase += 0.9;
+      lines.forEach(function (row, i) {
+        var x = power * (9 * Math.sin(i * 0.75 + phase) + 5 * Math.sin(i * 1.9 - phase * 1.7) + (Math.random() < 0.12 ? (Math.random() - 0.5) * 44 : 0));
+        var way = power ? 'translateX(' + x.toFixed(1) + 'px) skewX(' + (-x * 1.1).toFixed(1) + 'deg)' : '';
+        row.forEach(function (n) { if (n) n.style.transform = way; });
+      });
+      if (simple) $('skin').style.transform = power ? 'translateX(' + ((Math.random() - 0.5) * 7 * power).toFixed(1) + 'px)' : '';
+    }
+    $('win').classList.add('noisy'); if (!simple) $('sheet').classList.add('noisy');
     (function step(now) {
       var p = Math.min(1, Math.max(0, (now - t0) / last)), live = st.deal === deal;
-      if (p >= 1 || !live) { $('win').classList.remove('noisy'); $('sheet').classList.remove('noisy'); push.setAttribute('scale', 0); if (live && !st.over) done(); return; }
+      if (p >= 1 || !live) { $('win').classList.remove('noisy'); $('sheet').classList.remove('noisy'); push.setAttribute('scale', 0); shift(0); if (live && !st.over) done(); return; }
       requestAnimationFrame(step);
       if (now - before < 38) return;
       before = now;
       var power = Math.sin(Math.PI * Math.pow(p, 0.8)) * (0.65 + Math.random() * 0.35);
-      wave.setAttribute('seed', 1 + rand(900));
-      push.setAttribute('scale', (power * 26).toFixed(1));
+      if (simple) shift(power);
+      else { wave.setAttribute('seed', 1 + rand(900)); push.setAttribute('scale', (power * 26).toFixed(1)); }
       for (var i = 0; i < img.data.length; i += 4) {
-        img.data[i] = rgb[0]; img.data[i + 1] = rgb[1]; img.data[i + 2] = rgb[2]; img.data[i + 3] = Math.random() < 0.3 ? Math.random() * 85 * power : 0;
+        img.data[i] = rgb[0]; img.data[i + 1] = rgb[1]; img.data[i + 2] = rgb[2]; img.data[i + 3] = Math.random() < (simple ? 0.4 : 0.3) ? Math.random() * (simple ? 150 : 85) * power : 0;
       }
       pen.putImageData(img, 0, 0);
       $('roll').style.top = (p * 125 - 25) + '%';
@@ -986,7 +1009,6 @@ button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
   function play() { $('say').textContent = ''; $('tube').hidden = true; st.phase = 'play'; skip = false; }
 
   // The very first start: the rules, typed line by line. They stay until a click or a key.
-  var touch = window.matchMedia && matchMedia('(pointer: coarse)').matches;
   function rules() { return T.guide.concat(touch ? T.touch : T.mouse); }
   async function teach() {
     var box = $('guide'), text = rules();
@@ -1113,7 +1135,9 @@ button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
     e.stopPropagation();
     st.color = (st.color + 1) % COLORS.length; saved.rgb = COLORS[st.color]; delete saved.color; keep(); paint(); lens();
   });
-    document.addEventListener('click', function () { if (st.phase !== 'play') hurry(); });
+    // The address with #noise is for looking at the interference: it runs after a tap on the title.
+  if (location.hash === '#noise') document.querySelector('h1').addEventListener('click', function (e) { if (st.phase === 'play') { e.stopPropagation(); interfere(function () {}); } });
+  document.addEventListener('click', function () { if (st.phase !== 'play') hurry(); });
   document.addEventListener('keydown', function (e) {
     if (st.phase === 'play' || e.repeat || e.ctrlKey || e.metaKey || e.altKey || ['Tab', 'Shift'].indexOf(e.key) >= 0) return;
     if (st.phase === 'hold' && e.target.closest && e.target.closest('button')) return;

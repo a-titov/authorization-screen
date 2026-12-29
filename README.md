@@ -34,7 +34,7 @@ The careful player is a script. It crosses out every word that no longer fits an
 - The game is one file and works without an internet connection once the page is open.
 - Visits are counted with [GoatCounter](https://www.goatcounter.com), without cookies.
 - The terminal can be amber, blue or green.
-- The "hide HUD" button hides the score, the statistics and the settings.
+- On a computer the "hide HUD" button hides the score, the statistics and the settings.
 
 ## How it was made
 
