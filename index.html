@@ -1,0 +1,1138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Authorization Screen: guess the password in a retro terminal</title>
+<meta name="description" content="A free browser game in the style of an old monochrome terminal. One of the words on the screen is the password, you have three tries, and after each one you see how many letters are in the right place.">
+<meta name="author" content="Artem Titov">
+<meta name="theme-color" content="#060606">
+<link rel="canonical" href="https://a-titov.github.io/authorization-screen/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0803'/%3E%3Cpath d='M7 9l7 7-7 7' fill='none' stroke='%23ffb642' stroke-width='3'/%3E%3Crect x='17' y='20' width='9' height='4' fill='%23ffb642'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Authorization Screen">
+<meta property="og:description" content="A free browser game in the style of an old monochrome terminal. One of the words on the screen is the password, you have three tries, and after each one you see how many letters are in the right place.">
+<meta property="og:url" content="https://a-titov.github.io/authorization-screen/">
+<meta property="og:image" content="https://a-titov.github.io/authorization-screen/screenshot.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+/* Fonts, both under the SIL Open Font License 1.1 and cut down to the letters used: Rubik Glitch, copyright 2020 The Rubik Filtered Project Authors,
+   and Terminal Eight, a changed Press Start 2P, copyright 2012 The Press Start 2P Project Authors, with some redrawn capitals. */
+@font-face { font-family: "Rubik Glitch"; src: url(data:font/woff;base64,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) format("woff"); }
+@font-face { font-family: "Terminal Eight"; src: url(data:font/woff;base64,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) format("woff"); }
+/* Layout: one terminal window in a centered column: title, grid of words and letter strings, log, settings.
+   On top of it lies the tube: the power-on and power-off effect of an old monitor and the typed phrases. */
+:root {
+  color-scheme: dark;
+  --rgb: 255, 182, 66;                      /* terminal color, switched by the "color" button */
+  --bg: #0b0803;                            /* near-black tinted toward the terminal color */
+  --ink: rgb(var(--rgb));
+  --dim: rgba(var(--rgb), 0.68);
+  --line: rgba(var(--rgb), 0.4);
+  --faint: rgba(var(--rgb), 0.1);
+  --scan: rgba(var(--rgb), 0.05);
+  --glow: rgba(var(--rgb), 0.35);
+  --on-ink: #0b0803;                        /* text on filled blocks */
+  --font: 'Terminal Eight', ui-monospace, monospace;
+  --round: 46px; --r: 12px;                 /* corners of the screen and of everything on it */
+  --k: 0.74; --ls: 0em; --adv: 1.05;        /* scale of the pixel font, its letter spacing, average letter width */
+}
+html, body { height: 100%; }
+html { background: #060606; }
+body {
+  overflow: hidden; background: #060606; color: var(--ink); font-family: var(--font); font-synthesis: none; font-weight: 400; font-size: calc(15px * var(--k)); line-height: 1.55;
+  text-shadow: 0 0 7px var(--glow);
+}
+th { font-weight: 400; }
+/* The set: a dark case, in it the thick glass. The bent parts of the picture (screen, scan lines, frame, top bar, log box) are
+   drawn by the script on the canvas #skin, only when something changes its place; #frame is the outline of the window, #rim is
+   the black border of the picture above them, the shine on top is the glass itself. */
+.case { position: fixed; inset: max(7px, env(safe-area-inset-top, 0px)) max(7px, env(safe-area-inset-right, 0px)) max(7px, env(safe-area-inset-bottom, 0px)) max(7px, env(safe-area-inset-left, 0px));
+        border-radius: var(--round); overflow: hidden; background: #000; box-shadow: 0 0 0 1px #23211d, 0 0 0 7px #0e0d0c; }
+/* On a big screen the set stands in the middle and keeps its size. */
+@media (min-width: 900px) { .case { max-width: 1290px; max-height: 940px; margin: auto; } }
+.glass { position: absolute; inset: 0; border-radius: var(--round); overflow: hidden; }
+#skin, #rim, #frame { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+#rim { z-index: 25; will-change: transform; }
+.sheet { position: absolute; inset: 0; }
+.sheet.noisy { filter: url(#ripple); }
+/* Words and buttons follow the bend of the glass: the script tilts and shifts each one once, when the layout changes. */
+.ch { display: inline-block; font-style: normal; }
+.ch { white-space: nowrap; }
+.lit { position: relative; isolation: isolate; }      /* the bent ::before takes clicks too, so a button also works where it is seen */
+.cell { pointer-events: none; }
+.word, .eye { pointer-events: auto; }
+.lit::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--fill, transparent); transform: var(--wb, none); pointer-events: auto; }
+#win .lit:focus-visible { outline: none; }
+#win .lit:focus-visible::before { outline: 2px solid var(--ink); outline-offset: 1px; }
+#win .tools .lit:focus-visible::before { outline-color: var(--on-ink); }
+#win #next:focus-visible::before { outline-color: var(--on-ink); outline-offset: -5px; }
+#win .lit, #win .lit:hover:not(:disabled) { background: transparent; border-color: transparent; }
+#win .lit:hover:not(:disabled) { --fill: var(--faint); }
+.shine { position: absolute; inset: 0; z-index: 30; border-radius: var(--round); pointer-events: none; will-change: transform;
+         background: radial-gradient(120% 60% at 22% -12%, rgba(255, 255, 255, 0.075), transparent 60%), radial-gradient(90% 90% at 50% 50%, transparent 62%, rgba(0, 0, 0, 0.42) 100%);
+         box-shadow: inset 0 0 26px 4px rgba(0, 0, 0, 0.7), inset 0 0 3px 1px rgba(var(--rgb), 0.28), inset 0 2px 3px rgba(255, 255, 255, 0.16); }
+.scroll {
+  position: absolute; inset: 0; overflow: hidden auto; scrollbar-width: thin; scrollbar-color: var(--line) transparent;
+  padding: 24px 20px;
+  box-sizing: border-box;
+}
+/* The window always fills the screen, so its top and bottom bend alike. Spare height goes to the rows of words, up to a limit, then to the log. */
+.win { box-sizing: border-box; min-height: 100%; margin: 0; border: 1.5px solid transparent; border-radius: 28px; display: flex; flex-direction: column; min-width: 0; }
+.win.off { visibility: hidden; }
+.win { position: relative; }
+.pic { flex: 1 0 auto; display: flex; flex-direction: column; min-width: 0; }
+.win.noisy { overflow: hidden; }
+#snow, #roll { position: absolute; left: 0; width: 100%; pointer-events: none; display: none; }
+#snow { top: 0; height: 100%; image-rendering: pixelated; }
+#roll { height: 22%; background: linear-gradient(to bottom, transparent, rgba(var(--rgb), 0.1) 45%, rgba(var(--rgb), 0.14) 55%, transparent); }
+.noisy #snow, .noisy #roll { display: block; }
+.bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; padding: 7px 20px;
+       border-radius: 27px 27px 0 0; color: var(--on-ink); letter-spacing: var(--ls); text-transform: uppercase; text-shadow: none; }
+.body { flex: 1 0 auto; padding: 18px 14px 20px; display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+h1 { margin: 0; font-family: 'Rubik Glitch', var(--font); font-weight: 400; font-size: 38px; line-height: 1.2; letter-spacing: 0.05em; text-transform: uppercase; text-align: center; text-wrap: balance; }
+
+button { font: inherit; color: inherit; text-shadow: inherit; background: transparent; border: 1px solid var(--line); border-radius: var(--r);
+         min-height: 44px; padding: 0 14px; cursor: pointer; text-transform: uppercase; letter-spacing: var(--ls); }
+button:hover:not(:disabled) { background: var(--faint); border-color: var(--ink); }
+button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+button:disabled { cursor: default; }
+button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+@media (pointer: coarse) { body, .tube { cursor: pointer; -webkit-tap-highlight-color: transparent; } }      /* phones by Apple send a tap to the page only where a pointer is set */
+
+.bar { align-items: center; }
+.tools { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+.tools button { min-height: 28px; padding: 0 10px; font-size: calc(13px * var(--k)); border-color: var(--on-ink); }
+#win .tools button:hover:not(:disabled) { --fill: var(--on-ink); color: var(--ink); }
+@media (pointer: coarse) { .tools button { min-height: 40px; } }
+
+/* ---------- statistics ---------- */
+.stats { width: min(620px, calc(100vw - 24px)); max-width: none; padding: 0; border: 1px solid var(--ink); border-radius: 28px; overflow: hidden; background: var(--bg); color: var(--ink); text-shadow: 0 0 7px var(--glow);
+         box-shadow: inset 0 0 50px rgba(var(--rgb), 0.07), 0 18px 60px #000; }
+.stats .bar { background: var(--ink); }
+.stats::backdrop { background: rgba(0, 0, 0, 0.72); }
+.stats .pad { padding: 16px 20px 20px; display: flex; flex-direction: column; gap: 16px; }
+.stats table { width: 100%; border-collapse: collapse; }
+.stats th, .stats td { padding: 6px 8px; text-align: right; white-space: nowrap; }
+.stats tbody th { white-space: normal; text-align: left; padding-left: 0; color: var(--dim); }
+.stats thead th { color: var(--dim); }
+.stats thead tr { border-bottom: 1px solid var(--line); }
+.stats th:last-child, .stats td:last-child { padding-right: 0; }
+.stats p { margin: 0; }
+.stats .support { color: var(--dim); }
+.stats a { color: var(--ink); text-underline-offset: 3px; white-space: nowrap; }
+.stats a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 3px; }
+.rules { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.rules li, .guide p { position: relative; padding-left: 2.6em; text-transform: uppercase; letter-spacing: var(--ls); }
+.rules li::before, .guide p::before { content: '>>'; position: absolute; left: 0; color: var(--dim); }
+#reset.sure { background: var(--ink); color: var(--on-ink); text-shadow: none; }
+
+/* ---------- words ---------- */
+.grid { display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); gap: 4px 8px; flex: 1 0 auto; max-height: calc(var(--rows, 8) * 60px); grid-auto-rows: 1fr; align-items: center; }
+.cell { position: relative; display: flex; min-width: 0; }
+.word { flex: 1 1 auto; min-width: 0; border: none; display: flex; justify-content: flex-start; align-items: center; gap: 6px;
+        font-size: calc(var(--fs) * 1px); letter-spacing: 0; padding: 0 10px; text-align: left; }
+.word .name { padding-left: calc(var(--pad, 0) * 9px); white-space: nowrap; }
+.cell.dev .word { padding-right: 30px; }
+.word .text { position: relative; display: inline-flex; }
+/* every letter stands in a column of the same width; a letter wider than the column is narrowed to it */
+.word .text i { font-style: normal; flex: none; width: calc(var(--cw) * 1px); display: flex; justify-content: center; transform: scaleX(min(1, calc(var(--cw) / (var(--em) * var(--fs))))); }
+.cell { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; touch-action: manipulation; }
+.oval { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); overflow: visible; pointer-events: none; }
+.oval path { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; opacity: 0.85; }
+.word.tried .name { opacity: 0.2; }      /* a word already tried is almost gone; its result is in the log */
+.word.right, .word.was { color: var(--on-ink); text-shadow: none; }
+.eye { position: absolute; right: 0; top: 0; bottom: 0; width: 28px; min-height: 0; padding: 0; border: none; display: grid; place-items: center; color: var(--dim); cursor: help; }
+.eye:hover:not(:disabled), .eye:focus-visible { background: transparent; color: var(--ink); }
+.eye svg { width: 18px; height: 18px; display: block; }
+.cell.fill .eye, .cell.fill .eye:hover:not(:disabled) { color: var(--on-ink); }
+.tr { position: absolute; right: 0; bottom: calc(100% + 4px); z-index: 5; width: max-content; max-width: min(300px, 80vw); padding: 5px 10px;
+      background: var(--bg); color: var(--ink); border: 1px solid var(--ink); border-radius: 9px; font-size: calc(13px * var(--k)); letter-spacing: 0.02em; text-transform: none; text-align: left;
+      opacity: 0; pointer-events: none; }
+.eye:hover .tr, .eye:focus .tr { opacity: 1; }
+@media (pointer: fine) { .word { min-height: 38px; } }
+.grid.bare .eye { display: none; }
+.grid.small .word { gap: 4px; padding: 0 6px; }
+.grid.small .cell.dev .word { padding-right: 28px; }
+.grid.small .eye { width: 26px; }
+.grid.small .eye svg { width: 16px; height: 16px; }
+
+/* ---------- log and result ---------- */
+.log { border: 1px solid transparent; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; min-width: 0; flex: 1 0 auto; }
+.log h2 { margin: 0; padding: 5px 16px; border-bottom: 1px solid transparent;
+          font-size: calc(12px * var(--k)); letter-spacing: var(--ls); text-transform: uppercase; }
+.lines { margin: 0; padding: 12px 16px; list-style: none; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 2px 14px; min-height: 4.9em; align-content: start; flex: 1 0 auto; }
+.lines .n { color: var(--dim); }
+.lines .t { min-width: 0; overflow-wrap: anywhere; }
+.result { display: flex; min-height: 44px; align-items: stretch; color: var(--on-ink); text-shadow: none; }
+.result.note { color: var(--ink); text-shadow: 0 0 7px var(--glow); }
+.lines.more { min-height: 6.6em; }
+.result.idle { visibility: hidden; }
+.verdict { margin: 0; flex: 1 1 auto; min-width: 0; padding: 10px 16px; letter-spacing: var(--ls); text-transform: uppercase; overflow-wrap: anywhere; }
+.result button { border: none; border-left: 2px solid var(--on-ink); border-radius: 0; flex: none; }
+#win .result button:hover:not(:disabled) { --fill: var(--on-ink); color: var(--ink); }
+
+/* ---------- settings ---------- */
+.row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px 22px; }
+.set { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.lab { color: var(--dim); font-size: calc(13px * var(--k)); letter-spacing: var(--ls); text-transform: uppercase; }
+.seg { display: flex; border: 1px solid transparent; border-radius: var(--r); }
+.seg button:first-child { border-radius: var(--r) 0 0 var(--r); }
+.seg button:last-child { border-radius: 0 var(--r) var(--r) 0; }
+.seg button:not(:first-child):not(:last-child) { border-radius: 0; }
+.seg button { border: none; min-width: 40px; padding: 0 11px; font-size: calc(13px * var(--k)); }
+#win .seg button[aria-pressed="true"] { --fill: transparent; color: var(--on-ink); text-shadow: none; }
+#color, #reboot { font-size: calc(13px * var(--k)); }
+@media (pointer: fine) { .seg button, #color, #reboot { min-height: 36px; } }
+
+/* ---------- the tube ---------- */
+.tube { position: absolute; inset: 0; z-index: 20; overflow: hidden; cursor: default; }
+.half { position: absolute; left: 0; right: 0; height: 50.5%; background: #000; }
+.half.up { top: 0; transform-origin: top; }
+.half.down { bottom: 0; transform-origin: bottom; }
+.flash { position: absolute; inset: 0; background: var(--ink); opacity: 0; }
+.beam { position: absolute; left: 0; right: 0; height: 4px; margin-top: -2px; top: 50%; background: #fff; opacity: 0; border-radius: 4px;
+        box-shadow: 0 0 10px 2px rgba(255, 255, 255, 0.75), 0 0 34px 8px var(--glow); }
+/* the first start: the rules are typed on the empty screen */
+.guide { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(660px, calc(100% - 64px)); font-size: calc(18px * var(--k)); }
+.guide p { margin: 0 0 1.1em; visibility: hidden; }
+.guide p.on { visibility: visible; }
+.guide .rest { visibility: hidden; }
+.guide .go { padding: 1em 0 0; margin: 0; text-align: center; }
+.guide .go::before { content: none; }
+.guide .go.dark span { visibility: hidden; }
+.say { position: absolute; left: 0; right: 0; top: 50%; font-size: min(22px, calc((100vw - 32px) / var(--fit, 48) / var(--adv))); 
+       line-height: 1.7; letter-spacing: var(--ls); text-transform: uppercase; text-align: center; white-space: pre; }
+.say div { height: 1.7em; margin-top: -0.85em; }
+.say div + div { margin-top: 0; }
+.say i { font-style: normal; display: inline-block; }
+.say b { display: inline-block; position: relative; z-index: 1; width: 0.66em; border-radius: 3px; height: 1em; margin-left: 0.06em; vertical-align: 0; background: var(--ink); box-shadow: 0 0 9px var(--glow); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+[hidden] { display: none !important; }
+.cur.dark { visibility: hidden; }        /* the script switches it twice a second: an endless animation would redraw every frame */
+@media (pointer: fine) and (max-height: 940px) { .word { min-height: 34px; } .grid { row-gap: 2px; } .body { gap: 12px; padding: 12px 14px 14px; } }
+/* A phone: everything fits one screen. The rows of words take what is left, the settings live in the menu together with the statistics. */
+@media (max-width: 560px) {
+  :root { --round: 34px; --r: 10px; }
+  .scroll { padding: 14px 10px; }
+  .win { border-radius: 24px; }
+  .bar { flex-wrap: nowrap; font-size: calc(13px * var(--k)); padding: 5px 12px; border-radius: 23px 23px 0 0; white-space: nowrap; }
+  .tools { flex: 1 1 auto; flex-wrap: nowrap; justify-content: flex-end; gap: 6px; }
+  #score { margin-right: auto; }
+  .tools button { min-height: 32px; }
+  .body { padding: 8px 6px 8px; gap: 8px; }
+  h1 { font-size: 23px; letter-spacing: 0.02em; line-height: 1.1; }
+  .grid { gap: 0 4px; grid-auto-rows: minmax(21px, 1fr); align-items: stretch; flex-grow: 100; max-height: calc(var(--rows, 8) * 46px); }
+  .grid .word, .grid.small .word { min-height: 0; padding: 0 4px; line-height: 1.2; }
+  .grid .eye { display: none; }
+  .log h2 { display: none; }
+  .guide { width: calc(100% - 48px); font-size: calc(16px * var(--k)); }
+  .lines { padding: 8px 12px; min-height: 4.7em; }
+  .lines.more { min-height: 4.7em; }
+  .result { min-height: 44px; align-items: center; }
+  .result button { align-self: stretch; }
+  .result button { min-height: 36px; }
+  .verdict { padding: 4px 12px; font-size: calc(14px * var(--k)); line-height: 1.5; }
+}
+@media (max-width: 560px) and (max-height: 600px) { h1 { display: none; } }
+/* the settings inside the menu: drawn by the page itself, there is no bent glass */
+#menu:empty { display: none; }
+.stats .set { justify-content: center; }
+.stats .pad { max-height: calc(100vh - 90px); max-height: calc(100dvh - 90px); box-sizing: border-box; overflow: auto; }
+.stats .seg { border-color: var(--line); }
+.stats .seg button[aria-pressed="true"] { background: var(--ink); color: var(--on-ink); text-shadow: none; }
+.stats .seg button.now { box-shadow: inset 0 -3px 0 var(--dim); }
+@media (max-width: 560px) { .stats .pad { padding: 12px 12px 16px; } .stats .pad > .row { gap: 10px; } .stats .pad > .row button { padding: 0 11px; } .stats table { font-size: calc(12px * var(--k)); } .stats th, .stats td { padding: 6px 4px; } .stats p { font-size: calc(13px * var(--k)); } }
+</style>
+</head>
+<body>
+<svg class="sr" aria-hidden="true"><filter id="ripple" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+  <feTurbulence id="wave" type="fractalNoise" baseFrequency="0.0001 0.035" numOctaves="3" seed="1" result="n"/>
+  <feColorMatrix in="n" type="matrix" values="1 0 0 0 0  0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0 1" result="rows"/>
+  <feDisplacementMap id="push" in="SourceGraphic" in2="rows" scale="0" xChannelSelector="R" yChannelSelector="G"/>
+</filter></svg>
+
+<div class="case">
+<div class="glass" id="glass">
+<div class="sheet" id="sheet">
+<canvas id="skin" aria-hidden="true"></canvas>
+<div class="scroll" id="scroll">
+
+<div class="win off" id="win">
+  <div class="pic">
+  <div class="bar" id="bar"><span id="bar-name" data-cut>terminal :: authorization</span><span class="tools" id="tools"><span id="score"></span><button type="button" id="open-stats" data-cut>stats</button><button type="button" id="open-help" data-cut>?</button><button type="button" id="hud">hide hud</button></span></div>
+  <section class="body" id="page">
+    <h1><span class="ch">Authorization</span> <span class="ch">Screen</span></h1>
+    <div class="grid" id="grid" role="group" aria-label="Possible passwords"></div>
+    <section class="log" id="log" aria-label="Log of your tries">
+      <h2 data-cut>log</h2>
+      <ol class="lines" id="lines" aria-live="polite"></ol>
+      <div class="result idle" id="result">
+        <p class="verdict" id="verdict" role="status"></p>
+        <button type="button" id="next" data-cut>[ next ]</button>
+      </div>
+    </section>
+    <div class="row" id="settings">
+      <div class="set" id="set-level"><span class="lab" id="lab-level" data-cut>level</span><div class="seg" role="group" aria-labelledby="lab-level" id="level"></div></div>
+      <button type="button" id="color" data-cut>color</button>
+    </div>
+  </section>
+  </div>
+  <canvas id="snow" width="220" height="200" aria-hidden="true"></canvas>
+  <div id="roll" aria-hidden="true"></div>
+</div>
+</div>
+
+</div>
+<canvas id="frame" aria-hidden="true"></canvas>
+
+<div class="tube" id="tube">
+  <div class="half up" id="up"></div>
+  <div class="half down" id="down"></div>
+  <div class="flash" id="flash"></div>
+  <div class="beam" id="beam"></div>
+  <div class="say" id="say" aria-hidden="true"></div>
+  <div class="guide" id="guide" aria-hidden="true" hidden></div>
+</div>
+<canvas id="rim" aria-hidden="true"></canvas>
+</div>
+<div class="shine" aria-hidden="true"></div>
+</div>
+
+<dialog class="stats" id="stats" aria-labelledby="stats-title">
+  <div class="inner">
+    <div class="bar"><span id="stats-title">stats</span></div>
+    <div class="pad">
+      <div id="menu"></div>
+      <table>
+        <thead><tr><td></td><th scope="col">I</th><th scope="col">II</th><th scope="col">III</th><th scope="col">IV</th><th scope="col">total</th></tr></thead>
+        <tbody id="stat-rows"></tbody>
+      </table>
+      <p id="run"></p>
+      <p class="support">Enjoying the game? You could <a href="https://ko-fi.com/sychsupport" target="_blank" rel="noopener">buy me a coffee</a>.</p>
+      <div class="row"><button type="button" id="close-stats">close</button><button type="button" id="menu-help">how to play</button><button type="button" id="reset">reset</button></div>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="stats" id="help" aria-labelledby="help-title">
+  <div class="inner">
+    <div class="bar"><span id="help-title">how to play</span></div>
+    <div class="pad">
+      <ul class="rules" id="rules"></ul>
+      <div class="row"><button type="button" id="close-help">close</button></div>
+    </div>
+  </div>
+</dialog>
+
+<p class="sr" id="aloud" role="status"></p>
+
+<script>
+(function () {
+  // ---------- words ----------
+  var WORDS = {en: {7: 'ABOLISH ABSCOND ABYSMAL ACCLAIM ADAMANT ADVERSE AFFABLE AMIABLE AMPLIFY ANALOGY ANOMALY APPEASE ARDUOUS ASSUAGE ASTOUND AUSTERE BELATED BLATANT BOLSTER BRAVADO BRUSQUE CAUSTIC COMPILE CONCEDE CONCISE CONDEMN CONDONE CONFIDE CONFINE CONJURE CONTEND CONVENE CORRODE CRYPTIC CURSORY CURTAIL DEBACLE DECEIVE DECORUM DEFIANT DEFLECT DEPLETE DEPLORE DESPAIR DESPISE DETRACT DEVIATE DIGRESS DILEMMA DISCERN DISDAIN DISTORT DIVERGE DIVULGE DORMANT DUBIOUS DWINDLE EARNEST ECLIPSE ELUSIVE EMANATE EMBARGO EMINENT EMULATE ENDORSE ENGROSS EPITOME ERRATIC ERUDITE EVASIVE EXCERPT EXPANSE EXPLOIT EXPOUND EXPUNGE FALLACY FATIGUE FERVENT FORFEIT FORSAKE FRAGILE FURTIVE GARNISH GRAPPLE GRATIFY HAPLESS HARNESS HAUGHTY IMMERSE IMPASSE IMPEACH IMPETUS IMPINGE IMPLORE INDULGE INFLICT INHIBIT INSIPID INTERIM INTRUDE LACONIC LANGUID LENIENT LIAISON MAGNATE MALAISE MANDATE MEANDER MUNDANE NURTURE OBLIQUE OBSCURE OBVIATE OMINOUS OPULENT PARAGON PENSIVE PERSIST PERTAIN PERTURB PERVADE PLACATE PLUNDER PRECEDE PRELUDE PREMISE PRESUME PREVAIL PROBITY PROCURE PRODIGY PROFUSE PROLONG PROVOKE PRUDENT PUNGENT QUIBBLE RADIANT RECLUSE REFRAIN RELAPSE REPLETE REPRESS REPULSE REQUITE RESPITE RETRACT RUMMAGE SALIENT SECLUDE SOLICIT SQUALID SQUALOR STAMINA STAUNCH STIPEND STUPEFY SUBLIME SUBSIDE SUBSIDY SUBVERT SUCCUMB SUFFICE SURMISE SURPASS SUSTAIN SWELTER SWINDLE TACTFUL TARNISH TEDIOUS TENUOUS TRIVIAL TURMOIL UNCANNY UNDERGO UNKEMPT UNRAVEL VAGRANT VERBOSE VIBRANT WAYWARD WHITTLE WISTFUL WRANGLE ZEALOUS', 8: 'ABDICATE ABSTRUSE ACCREDIT ADHESIVE ADMONISH AFFINITY ALACRITY ALLOCATE ALLUSION ALTRUISM AMICABLE ANNOTATE ANTIDOTE APPRAISE ARTIFICE ATROCITY AUDACITY BEGRUDGE BELITTLE BRANDISH CALAMITY CATALYST CHASTISE CLEMENCY COALESCE COERCION COGITATE COHERENT COMMENCE COMPRISE CONCEIVE CONFLATE CONFOUND CONSPIRE CONSTRUE CONTEMPT CONTRITE CONTRIVE CONVERGE COVETOUS CREDIBLE CRITIQUE CULPABLE DAUNTING DEADLOCK DECISIVE DEFERRAL DEFIANCE DEJECTED DELUSION DEMEANOR DEMOLISH DENOUNCE DERISION DESOLATE DESPOTIC DIATRIBE DILIGENT DISARRAY DISCLOSE DISCREET DISPATCH DISPERSE DISPROVE DISQUIET DISSOLVE DISSUADE DIVISIVE DOCTRINE DOGMATIC EFFICACY ELOQUENT EMBEZZLE EMBITTER EMINENCE ENCROACH ENDEAVOR ENERVATE ENGENDER ENORMITY ENSHRINE ENTANGLE ENTHRALL ENVISAGE ESCALATE ESTRANGE EVACUATE EXACTING EXERTION EXPEDITE EXPLICIT FALLIBLE FEASIBLE FIDELITY FLAGRANT FLEETING FLIPPANT FLOURISH FRENETIC FUTILITY GRANDEUR GRATUITY GRUELING GULLIBLE HARANGUE HEDONISM HEGEMONY HESITANT IMMINENT IMPLICIT IMPOSING IMPUDENT INCISIVE INDIGENT INFAMOUS INFRINGE INHERENT INSOLENT INSTINCT INTREPID INTRIGUE INUNDATE INVASIVE IRONCLAD JEOPARDY LACERATE LATITUDE LAUDABLE LETHARGY LUMINOUS MANIFEST MARGINAL MAVERICK MEDIOCRE MENACING MISNOMER MITIGATE MUTINOUS NEBULOUS NEGATION NOMINATE NUISANCE OBDURATE OBLIVION OBSOLETE OBSTRUCT OMISSION OPTIMIZE OUTWEIGH OVERHAUL OVERTURN PACIFIST PALPABLE PARADIGM PARANOIA PARTISAN PECULIAR PEDANTIC PENCHANT PERCEIVE PERILOUS PERMEATE PERSUADE PETULANT PINNACLE PLETHORA POIGNANT POLARIZE POSTPONE PRECINCT PRECLUDE PRETENSE PRISTINE PROBABLE PROCLAIM PRODIGAL PROFOUND PROHIBIT PROLIFIC PROTRACT PUNITIVE QUANDARY RAVENOUS RECKLESS REDOLENT RELEGATE RELIANCE REMEDIAL RENOUNCE REPRISAL REPROACH RESIDUAL RESOLUTE RESONATE RESTRAIN RETICENT RETRIEVE REVERENT RHETORIC RIGOROUS RUTHLESS SAGACITY SALUTARY SANCTION SARDONIC SATURATE SCATHING SCRUTINY SEDATIVE SERENITY SHAMBLES SIMULATE SINGULAR SLOVENLY SOBRIETY SOLITARY SPECIMEN SPLENDOR SPORADIC SPURIOUS SQUANDER STAGNANT STRADDLE STRICKEN STRIDENT STUBBORN SUBMERGE SUBPOENA SUBTLETY SUCCINCT SUPPLANT SUPPRESS SURMOUNT SYMMETRY TACITURN TANGIBLE TEMERITY TENACITY TIMOROUS TOLERANT TOLERATE TORTUOUS TRANQUIL TRAVERSE TREATISE TRUNCATE UBIQUITY UNDERLIE UNERRING UNSEEMLY UNWIELDY UPHEAVAL VALIDATE VANQUISH VEHEMENT VENDETTA VERACITY VERBATIM VEXATION VICINITY VIGILANT VIRTUOSO VIRULENT VITALITY VIVACITY VOCATION VOLATILE WITHHOLD WRETCHED YEARNING', 9: 'ABUNDANCE ACCLIMATE ACQUIESCE ADVERSARY AFFLUENCE AGGRAVATE ALLEVIATE AMBIGUOUS AMBITIOUS ANIMOSITY ANTIPATHY APATHETIC APPREHEND ARBITRARY ASCERTAIN ASSERTION ASSIDUOUS ATROCIOUS AUDACIOUS AUSTERITY BELLICOSE BOUNTIFUL CAPTIVATE CASTIGATE COGNIZANT COLLUSION COMMODITY COMPLIANT COMPLICIT CONCEITED CONDUCIVE CONFIDANT CONGRUENT CONJUGATE CONSTRAIN CONVIVIAL CREDULOUS CRITERION CULMINATE DAUNTLESS DECADENCE DECEITFUL DEFERENCE DEFICIENT DELINEATE DEPRECATE DESECRATE DESTITUTE DETERRENT DETRIMENT DEVASTATE DEVIATION DEXTEROUS DICHOTOMY DIFFIDENT DIGNITARY DILIGENCE DISCREDIT DISMANTLE DISPARAGE DISPARATE DISPARITY DISREGARD DISSIPATE DISSONANT DIVERGENT DIVERSIFY DOMINANCE DUPLICITY ECCENTRIC EFFECTUAL EGREGIOUS ELOQUENCE ELUCIDATE EMBELLISH EMPIRICAL ENCOMPASS ENDURANCE ENIGMATIC ENUMERATE ENUNCIATE EPHEMERAL EPITOMIZE EQUITABLE EQUIVOCAL ERADICATE EVOCATIVE EXCURSION EXECRABLE EXEMPLARY EXEMPLIFY EXONERATE EXPANSIVE EXPEDIENT EXPLICATE EXQUISITE EXTENUATE EXTRICATE EXUBERANT FABRICATE FACETIOUS FEROCIOUS FLUCTUATE FORESTALL FORTHWITH FORTITUDE FRIVOLOUS FRUGALITY GALVANIZE GARRULOUS GRIEVANCE HACKNEYED HAPHAZARD HERETICAL HIERARCHY HINDRANCE HYPOCRISY IMMUTABLE IMPARTIAL IMPASSIVE IMPERIOUS IMPETUOUS IMPLICATE IMPROMPTU IMPROVISE INANIMATE INCENTIVE INCESSANT INCIPIENT INCLEMENT INCULCATE INCUMBENT INDELIBLE INDIGNANT INDOLENCE INDULGENT INFERENCE INFIRMITY INFURIATE INGENIOUS INGENUITY INJURIOUS INNOCUOUS INSIDIOUS INSINUATE INSOLVENT INSTIGATE INTERCEDE INTERJECT INTERLUDE INTRICATE INTRINSIC INTUITIVE IRASCIBLE ITINERARY JUDICIOUS LABYRINTH LASSITUDE LETHARGIC LITIGIOUS LUCRATIVE LUDICROUS LUXURIANT MAGNITUDE MALADROIT MALICIOUS MALLEABLE MERCURIAL MISGIVING MOMENTOUS NEFARIOUS NEGLIGENT NOSTALGIA NOTORIOUS OBFUSCATE OBNOXIOUS OBSCURITY OBSTINATE OFFICIOUS ONSLAUGHT OPPORTUNE OSTRACIZE OVERSIGHT PALATABLE PALPITATE PARAMOUNT PARSIMONY PATRONIZE PECUNIARY PENURIOUS PERDITION PERMEABLE PERPETUAL PERSECUTE PERSEVERE PERTINENT PERVASIVE PLAINTIFF PLAUSIBLE PLENITUDE POIGNANCY PONDEROUS POSTERITY PRAGMATIC PRECEDENT PRECURSOR PREDATORY PREDICATE PREJUDICE PREVALENT PRIVATION PROFANITY PROFUSELY PROFUSION PROPAGATE PROPONENT PROSCRIBE PROXIMITY QUERULOUS QUIESCENT RAPACIOUS RATIONALE RECIPIENT RECONCILE RECONDITE RECTITUDE REDUNDANT REFURBISH REINFORCE REITERATE RELEVANCE RELUCTANT REMINISCE REPELLENT REPLENISH REPLICATE REPRIMAND REPUDIATE REPULSIVE REQUISITE RESENTFUL RESILIENT RESONANCE RESURGENT RETALIATE RETRIEVAL REVERENCE SAGACIOUS SANCTUARY SARCASTIC SCAPEGOAT SECLUSION SEDENTARY SEGREGATE SEMBLANCE SEQUESTER SERVITUDE SKEPTICAL SOLEMNITY SOLILOQUY SOVEREIGN SPECULATE STATUTORY STEADFAST STIMULATE STIPULATE STRENUOUS STRINGENT SUBJUGATE SUBLIMATE SUBSIDIZE SUCCULENT SUMPTUOUS SUPERSEDE SURROGATE SYCOPHANT TEMPERATE TENACIOUS TENTATIVE TERMINATE TOLERABLE TRANSCEND TRANSIENT TREACHERY TRIBUTARY TRUCULENT TURBULENT UNABASHED UNANIMOUS UNDERLING UNDERMINE UNDERTAKE UNRIVALED UNRUFFLED UNSCATHED UNWITTING VACILLATE VEHEMENCE VENERABLE VERACIOUS VERBALIZE VERSATILE VICARIOUS VIGILANCE VINDICATE VIVACIOUS VORACIOUS WATERSHED WEARISOME WHIMSICAL WITHSTAND', 10: 'ABERRATION ABSTEMIOUS ABSTINENCE ACCENTUATE ACCOMPLICE ACCUMULATE ADMONITION ADULTERATE AFFLICTION AGGRANDIZE ALLEGIANCE ALTRUISTIC AMBIVALENT AMELIORATE ANNIHILATE ANTAGONIZE ANTITHESIS APOCRYPHAL ARTICULATE ASCENDANCY ASSIMILATE ASTOUNDING ATTAINABLE AUSPICIOUS BENEVOLENT BOISTEROUS CAPITULATE CAPRICIOUS CENSORIOUS CHIVALROUS CIRCUITOUS CIRCUMVENT COGNIZANCE COLLATERAL COMPASSION COMPELLING COMPENSATE COMPETENCE COMPLACENT COMPLEMENT COMPREHEND COMPULSORY CONCESSION CONCILIATE CONCLUSIVE CONCURRENT CONDESCEND CONFISCATE CONFORMITY CONGENITAL CONGREGATE CONJECTURE CONSCIENCE CONSEQUENT CONSTITUTE CONSTRAINT CONSUMMATE CONTAGIOUS CONTENTION CONTIGUOUS CONTINGENT CONTRADICT CONTROVERT CONVERSANT CONVOLUTED COORDINATE CREDENTIAL CUMBERSOME DEBILITATE DECISIVELY DEFICIENCY DEFINITIVE DELECTABLE DELIBERATE DELINQUENT DEPENDABLE DEPLORABLE DEPRECIATE DERIVATIVE DESOLATION DESPONDENT DETACHMENT DIMINUTIVE DISCERNING DISCLAIMER DISCONCERT DISCONTENT DISCRETION DISCURSIVE DISHEVELED DISPOSABLE DISRUPTIVE DISSONANCE DISTRAUGHT DIVERGENCE EFFRONTERY EMBLEMATIC EQUANIMITY EQUIVOCATE EVANESCENT EXACERBATE EXALTATION EXASPERATE EXHAUSTIVE EXORBITANT EXPATRIATE EXPEDITION EXTRANEOUS EXULTATION FACILITATE FALLACIOUS FASTIDIOUS FELICITOUS FLAMBOYANT FOREBODING FORMIDABLE FORTHRIGHT FORTUITOUS FRATERNIZE FRAUDULENT GRATUITOUS GREGARIOUS HARMONIOUS HYPOTHESIS ILLUMINATE IMMACULATE IMPECCABLE IMPEDIMENT IMPERATIVE IMPERVIOUS IMPLACABLE IMPOVERISH INADEQUATE INCENDIARY INCIDENTAL INCINERATE INCOHERENT INDICATIVE INDISCREET INDUCEMENT INEXORABLE INFALLIBLE INGRATIATE INHIBITION INIMITABLE INORDINATE INSATIABLE INSOLVENCY INTANGIBLE INTIMIDATE INTOLERANT INVALIDATE INVARIABLE INVETERATE INVIGORATE INVINCIBLE IRRATIONAL IRRESOLUTE IRREVERENT JEOPARDIZE LACKLUSTER LIKELIHOOD LOQUACIOUS LUGUBRIOUS MALEVOLENT MANIPULATE MELANCHOLY MENDACIOUS METHODICAL METICULOUS MISFORTUNE MITIGATION MONOTONOUS MORATORIUM MUNIFICENT NEGLIGENCE NEGLIGIBLE NONCHALANT NOTEWORTHY OBLITERATE OBSEQUIOUS OMNIPOTENT OMNISCIENT OPPRESSIVE OSTENSIBLE PERCEPTIVE PEREMPTORY PERFIDIOUS PERIPHERAL PERMISSIVE PERNICIOUS PERPETUATE PERQUISITE PERSISTENT PERSUASIVE PHLEGMATIC PLAGIARIZE PORTENTOUS PRAGMATISM PRECARIOUS PRECEDENCE PRECOCIOUS PREDISPOSE PREEMINENT PREVALENCE PROCLIVITY PRODIGIOUS PROFICIENT PROFLIGATE PROFUNDITY PROMULGATE PROPENSITY PROPITIOUS PROSPERITY PROVIDENCE PUGNACIOUS RECIPROCAL RECOMPENSE REDEMPTION REFRACTORY REGRESSIVE REJUVENATE RELENTLESS RELINQUISH REMUNERATE RENDEZVOUS REPARATION REPERTOIRE RESILIENCE RESURGENCE RETROGRADE RETROSPECT REVELATION SACROSANCT SALUBRIOUS SCRUPULOUS SCRUTINIZE SCURRILOUS SIMPLISTIC SOLICITOUS STAGNATION STATIONARY SUBJECTIVE SUBMISSIVE SUBSIDIARY SUBVERSIVE SUCCESSIVE SUGGESTIVE SUPPOSEDLY SUSTENANCE SYSTEMATIC TANGENTIAL TANTAMOUNT TEMPERANCE THEREAFTER THOUGHTFUL TRAJECTORY TRANSCRIBE TRANSGRESS TRANSITORY TRIUMPHANT TURBULENCE UBIQUITOUS UNASSUMING UNBEARABLE UNDERSCORE UNFAMILIAR UNILATERAL UNWAVERING VINDICTIVE VOCIFEROUS VOLUMINOUS'}};
+  var DEV = false;                           // true only in my own build, which also shows translations
+  var T = {
+    "lang": "en",
+    "bar": "terminal :: authorization",
+    "stats": "stats",
+    "menu": "menu",
+    "options": "Possible passwords",
+    "logName": "Log of your tries",
+    "log": "log",
+    "next": "[ next ]",
+    "level": "level",
+    "words": "words",
+    "color": "color",
+    "reboot": "restart",
+    "total": "total",
+    "close": "close",
+    "reset": "reset",
+    "sure": "sure?",
+    "how": "how to play",
+    "random": "random",
+    "hide": "hide hud",
+    "show": "show hud",
+    "score": "logins on {l}: {w} of {g}",
+    "shortScore": "{l}: {w} of {g}",
+    "tried": "{w} :: {n} of {m} in the right place",
+    "shortTried": "{w} :: {n} of {m}",
+    "spoken": "{w}, {n} of {m} letters in the right place",
+    "marked": "ruled out",
+    "rows": [
+      "rounds",
+      "logins",
+      "win rate",
+      "on try 1",
+      "on try 2",
+      "on try 3",
+      "on try 4"
+    ],
+    "run": "wins in a row: {a} now, {b} at best",
+    "guide": [
+      "one of the words on the screen is the password. you have three tries",
+      "after each try the log shows how many letters are in the right place",
+      "strings of random letters are noise. the password is always a real word"
+    ],
+    "mouse": "to circle a word that no longer fits, right-click it",
+    "touch": "to circle a word that no longer fits, press and hold it",
+    "example": "example: the password is TRUST and you pick TRAIN. T and R match, so the log shows 2 of 5",
+    "more": [
+      "level I has the fewest words, level IV has the most",
+      "two zeros in a row sometimes earn you one more try"
+    ],
+    "anyKey": "[ press any key ]",
+    "tap": "[ tap to start ]"
+  };
+  function fill(s, o) { return s.replace(/\{(\w)\}/g, function (_, k) { return o[k]; }); }
+  var LENGTHS = [7, 8, 9, 10];
+  // How many words a level shows, by word length. Short words and long lists are both harder, so the numbers were picked by
+  // playing thousands of rounds with a player who crosses out what cannot fit and picks at random from the rest: that player
+  // wins about 87, 75, 65 and 52 rounds of 100. The last level has no long words: it would take too many of them.
+  var LEVELS = [
+    { id: 1, name: 'I', size: { 7: 12, 8: 12, 9: 12, 10: 12 } },
+    { id: 2, name: 'II', size: { 7: 17, 8: 19, 9: 21, 10: 23 } },
+    { id: 3, name: 'III', size: { 7: 23, 8: 26, 9: 30, 10: 33 } },
+    { id: 4, name: 'IV', size: { 7: 33, 8: 38 } }
+  ];
+  var TRIES = 3;
+  var COLORS = ['255, 182, 66', '77, 163, 255', '77, 255, 122'];   // amber, blue, green
+  // min and max: width of a letter column in px, on a wide and on a narrow grid.
+  var FONT = { name: 'Terminal Eight', min: 11, max: 13, smin: 8.6, smax: 11 };
+  var VOWELS = { en: 'AEIOUY' };
+  var LETTERS = { en: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ' };
+  var HELLO = ['unauthorized access attempt.', 'please authorize'];
+  var FAILED = ['authorization failed.', 'access denied'];
+
+  function rand(n) { return Math.floor(Math.random() * n); }
+  function pool(lang, len) { return WORDS[lang][len].split(' '); }
+  function same(a, b) { var n = 0; for (var i = 0; i < a.length; i++) if (a[i] === b[i]) n++; return n; }
+  function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = rand(i + 1); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function range(n) { var a = []; for (var i = 0; i < n; i++) a.push(i); return a; }
+
+  // Half of the list looks like one seed word, the other half is random; the password is any word of the list.
+  function deal(lang, len, size) {
+    var all = shuffle(pool(lang, len).slice());
+    var seed = all[0], rest = all.slice(1);
+    size = Math.min(size, all.length);
+    var alike = rest.slice().sort(function (a, b) { return same(b, seed) - same(a, seed); });
+    var k = Math.floor((size - 1) / 2);
+    var words = [seed].concat(alike.slice(0, k)).concat(shuffle(alike.slice(k)).slice(0, size - 1 - k));
+    shuffle(words);
+    return { secret: words[rand(words.length)], words: words };
+  }
+
+  // A letter string that is plainly not a word: random letters, few vowels, at least four consonants in a row, no letter
+  // three times in a row. No letter matches the password in its position, so it always scores zero.
+  function fake(lang, len, secret, taken) {
+    var all = pool(lang, len), abc = LETTERS[lang], vow = VOWELS[lang], most = Math.floor(len / 4) + 1;
+    for (;;) {
+      var w = '', v = 0, run = 0, best = 0, ok = true;
+      for (var i = 0; i < len; i++) {
+        var c;
+        do { c = abc[rand(abc.length)]; } while (c === secret[i]);
+        if (i > 1 && c === w[i - 1] && c === w[i - 2]) ok = false;
+        if (vow.indexOf(c) >= 0) { v++; run = 0; } else { run++; best = Math.max(best, run); }
+        w += c;
+      }
+      if (ok && v >= 1 && v <= most && best >= 4 && all.indexOf(w) < 0 && !taken[w]) { taken[w] = true; return w; }
+    }
+  }
+
+  // How many columns fit the grid as it is on the screen now.
+  function fit(width, len) {
+    if (phone) {                             // the eyes are not shown there
+      var k = st.words.length > 14 ? 3 : 2;
+      var w = Math.max(6, Math.min(12.5, ((width + 4) / k - 12 - (k === 2 ? 9 : 0)) / len));
+      return { small: true, cols: k, cw: w, fs: w / 1.03 };
+    }
+    var small = width < 560;
+    var F = FONT, rest = small ? 72 : 92 - (DEV ? 0 : 20), lo = small ? F.smin : F.min, hi = small ? F.smax : F.max;
+    var cols = Math.max(2, Math.min(6, Math.floor((width + 8) / (len * lo + rest + 8))));
+    var cw = Math.max(7, Math.min(hi, ((width + 8) / cols - 8 - rest) / len));
+    return { small: small, cols: cols, cw: cw, fs: cw / 1.03 };
+  }
+
+  // Every row is full. With 5 or 6 columns each row holds at least two letter strings, with 3 or 4 at least one.
+  function shape(n, C) {
+    var per = C >= 5 ? 2 : C >= 3 && !phone ? 1 : 0.5, R = 1;
+    while (C * R - n < Math.max(Math.ceil(per * R), 2 * C)) R++;
+    return { rows: R, fakes: C * R - n };
+  }
+
+  // Letter strings are spread evenly: the number per row differs by one at most, the same for columns, and of many random
+  // layouts the one with the fewest letter strings touching each other wins.
+  function spread(R, C, F) {
+    var best = null, low = Infinity;
+    for (var t = 0; t < 250 && low > 0; t++) {
+      var per = range(R).map(function () { return Math.floor(F / R); }), used = range(C).map(function () { return 0; }), map = [], bad = 0;
+      var from = Math.random() * R, extra = F % R;
+      for (var e = 0; e < extra; e++) per[Math.floor(from + e * R / extra) % R]++;
+      for (var r = 0; r < R; r++) {
+        var row = range(C).map(function () { return false; });
+        for (var k = 0; k < per[r]; k++) {
+          var pick = -1, cost = Infinity;
+          shuffle(range(C)).forEach(function (c) {
+            if (row[c]) return;
+            var x = used[c] * 3 + (r && map[r - 1][c] ? 4 : 0) + (row[c - 1] || row[c + 1] ? 2 : 0) + Math.random() * 2;
+            if (x < cost) { cost = x; pick = c; }
+          });
+          row[pick] = true; used[pick]++;
+        }
+        map.push(row);
+      }
+      bad = Math.max(0, Math.max.apply(null, used) - Math.min.apply(null, used) - 1) * 100;
+      for (r = 0; r < R; r++) for (var c = 0; c < C; c++) if (map[r][c]) bad += (r && map[r - 1][c] ? 1 : 0) + (c && map[r][c - 1] ? 1 : 0);
+      if (bad < low) { low = bad; best = map; }
+    }
+    return best;
+  }
+
+  // ---------- saved settings (per browser; the game works without them) ----------
+  var KEY = 'password-game-v2';
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { saved = {}; }
+  function keep() { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {} }
+
+  // Level: 0 means a random one every round. Older saves kept the color as an index in a list of five.
+  var st = {
+    hud: saved.hud !== 0,                    // false: only the title, the words, the log and the result are left
+    lang: WORDS[saved.lang] ? saved.lang : T.lang,
+    pickLevel: saved.pickLevel >= 1 && saved.pickLevel <= LEVELS.length ? saved.pickLevel : 0,
+    color: COLORS.indexOf(saved.rgb) >= 0 ? COLORS.indexOf(saved.rgb) : saved.color === 3 ? 1 : saved.color === 4 ? 2 : 0,
+    len: 8, level: 1, secret: '', words: [], fakes: [], cells: [], cols: 0, small: false, tried: [], marks: {}, over: false, won: false,
+    phase: 'anim'                            // anim: the tube covers the game; play: a round; hold: the password is shown after a loss
+  };
+
+  var phone = false;                         // a narrow screen: another layout, see rebuild()
+  var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Statistics: for every level the games, the wins and the wins by attempt; the current and the best run of wins.
+  function blank() { return { levels: 4, lv: { 1: { g: 0, w: 0, t: [0, 0, 0, 0] }, 2: { g: 0, w: 0, t: [0, 0, 0, 0] }, 3: { g: 0, w: 0, t: [0, 0, 0, 0] }, 4: { g: 0, w: 0, t: [0, 0, 0, 0] } }, run: 0, best: 0 }; }
+  var stats = blank();
+  (function (old) {
+    if (!old || !old.lv || old.levels !== 4) return;      // the three levels of older versions meant something else
+    LEVELS.forEach(function (l) {
+      var a = old.lv[l.id] || {}, b = stats.lv[l.id];
+      b.g = a.g | 0; b.w = a.w | 0; b.t = [0, 1, 2, 3].map(function (i) { return (a.t || [])[i] | 0; });
+    });
+    stats.run = old.run | 0; stats.best = old.best | 0;
+  })(saved.stats);
+  ['wins', 'games', 'mode', 'pickLen', 'font'].forEach(function (k) { delete saved[k]; });
+  function count() {
+    var l = stats.lv[st.level];
+    l.g++;
+    if (st.won) { l.w++; l.t[st.tried.length - 1]++; stats.run++; stats.best = Math.max(stats.best, stats.run); } else stats.run = 0;
+    saved.stats = stats; keep();
+  }
+
+  var $ = function (id) { return document.getElementById(id); };
+  function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+  // Text cut into words, so that each one can follow the bend of the glass; the label of a button is one piece.
+  function cut(n, text) {
+    n.textContent = '';
+    (n.tagName === 'BUTTON' ? [text] : text.split(' ')).forEach(function (w, i) {
+      if (i) n.appendChild(document.createTextNode(' '));
+      n.appendChild(el('span', 'ch', w));
+    });
+    return n;
+  }
+  // Width of a letter in shares of the font size.
+  var pen = document.createElement('canvas').getContext('2d'), widths = {};
+  function em(c) {
+    if (!widths[c]) { pen.font = "100px '" + FONT.name + "', monospace"; widths[c] = pen.measureText(c).width / 100 || 0.7; }
+    return widths[c];
+  }
+  function paint() {
+    var rgb = COLORS[st.color], p = rgb.split(',').map(Number);
+    var root = document.documentElement.style;
+    root.setProperty('--rgb', rgb);
+    root.setProperty('--bg', 'rgb(' + p.map(function (v) { return Math.round(v * 0.045); }).join(', ') + ')');
+  }
+
+  // ---------- the game screen ----------
+  // Puts the words and the letter strings of this round into the columns that fit now.
+  function arrange() {
+    var f = fit($('grid').clientWidth || 900, st.len);
+    st.small = f.small; st.cw = f.cw; st.fs = f.fs;
+    if (st.cols === f.cols && st.cells.length) return false;
+    st.cols = f.cols;
+    var s = shape(st.words.length, st.cols), taken = {};
+    st.words.concat(st.fakes).forEach(function (w) { taken[w] = true; });
+    var was = st.tried.map(function (t) { return t.word; }).concat(Object.keys(st.marks));
+    st.fakes.sort(function (a, b) { return (was.indexOf(b) >= 0) - (was.indexOf(a) >= 0); });
+    while (st.fakes.length < s.fakes) st.fakes.push(fake(st.lang, st.len, st.secret, taken));
+    var map = spread(s.rows, st.cols, s.fakes), fakes = shuffle(st.fakes.slice(0, s.fakes)), words = shuffle(st.words.slice());
+    st.cells = [];
+    map.forEach(function (row) { row.forEach(function (isFake) {
+      st.cells.push({ text: isFake ? fakes.pop() : words.pop(), fake: isFake, pad: rand(3) });
+    }); });
+    return true;
+  }
+
+  // ---------- marks: a careless oval around a word the player has ruled out ----------
+  // Points of the oval in shares of its size: a bit more than one turn, uneven, the ends do not meet.
+  function scrawl() {
+    var pts = [], n = 13, from = Math.PI * (0.95 + Math.random() * 0.8), turn = Math.PI * (2.2 + Math.random() * 0.25), dir = Math.random() < 0.8 ? 1 : -1;
+    var tilt = (Math.random() - 0.5) * 0.16, start = 0.9 + Math.random() * 0.07, end = 1 + Math.random() * 0.05;
+    for (var i = 0; i <= n; i++) {
+      var a = from + dir * turn * i / n, k = start + (end - start) * i / n + (Math.random() - 0.5) * 0.07;
+      var x = Math.cos(a) * k, y = Math.sin(a) * k + x * tilt;
+      pts.push([0.5 + x * 0.47, 0.5 + y * 0.42]);
+    }
+    return pts;
+  }
+  function curve(pts, w, h) {
+    var p = pts.map(function (q) { return [q[0] * w, q[1] * h]; }), d = 'M' + p[0][0].toFixed(1) + ' ' + p[0][1].toFixed(1);
+    for (var i = 0; i < p.length - 1; i++) {
+      var a = p[i - 1] || p[i], b = p[i], c = p[i + 1], e = p[i + 2] || c;
+      d += 'C' + [b[0] + (c[0] - a[0]) / 6, b[1] + (c[1] - a[1]) / 6, c[0] - (e[0] - b[0]) / 6, c[1] - (e[1] - b[1]) / 6, c[0], c[1]].map(function (v) { return v.toFixed(1); }).join(' ');
+    }
+    return d;
+  }
+  function drawMark(box, word, fresh) {
+    var old = box.querySelector('.oval'); if (old) old.remove();
+    var b = box.querySelector('.word'), pts = st.marks[word];
+    if (!pts || b.classList.contains('tried')) { b.removeAttribute('aria-description'); return; }
+    b.setAttribute('aria-description', T.marked);
+    var t = box.querySelector('.text'), side = phone ? 6 : st.small ? 9 : 15, w = t.offsetWidth + side * 2, h = phone ? Math.min(32, b.offsetHeight + 3) : st.small ? 32 : 36;
+    var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    svg.setAttribute('class', 'oval'); svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h); svg.setAttribute('aria-hidden', 'true');
+    svg.style.width = w + 'px'; svg.style.height = h + 'px';
+    path.setAttribute('d', curve(pts, w, h)); path.setAttribute('pathLength', '1');
+    svg.appendChild(path); t.appendChild(svg);
+    if (fresh && !calm) path.animate([{ strokeDasharray: '1 1', strokeDashoffset: 1 }, { strokeDasharray: '1 1', strokeDashoffset: 0 }], { duration: 280, easing: 'ease-in-out' });
+  }
+  function mark(box, word) {
+    if (st.phase !== 'play' || st.over || st.tried.some(function (t) { return t.word === word; })) return;
+    if (st.marks[word]) delete st.marks[word]; else st.marks[word] = scrawl();
+    drawMark(box, word, true); reskin();
+  }
+  // Right click with a mouse, long press on a touch screen. The press must not count as a choice of the word.
+  var held = false, touched = 0;
+  function markable(box, word) {
+    var timer = 0, x = 0, y = 0;
+    function drop() { clearTimeout(timer); timer = 0; }
+    box.addEventListener('contextmenu', function (e) {
+      e.preventDefault();
+      if (Date.now() - touched > 1500) mark(box, word);
+    });
+    box.addEventListener('pointerdown', function (e) {
+      held = false;
+      if (e.pointerType === 'mouse' || e.target.closest('.eye')) return;
+      touched = Date.now(); x = e.clientX; y = e.clientY; drop();
+      timer = setTimeout(function () { timer = 0; touched = Date.now(); held = true; mark(box, word); }, 420);
+    });
+    box.addEventListener('pointermove', function (e) { if (timer && Math.abs(e.clientX - x) + Math.abs(e.clientY - y) > 12) drop(); });
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (n) { box.addEventListener(n, drop); });
+  }
+
+  function renderSettings() {
+    [['level', st.pickLevel, st.level], ['lang', st.lang, st.lang]].forEach(function (x) {
+      if ($(x[0])) [].forEach.call($(x[0]).children, function (b) {
+        b.setAttribute('aria-pressed', String(b.dataset.v === String(x[1])));
+        b.classList.toggle('now', x[1] === 0 && b.dataset.v === String(x[2]));
+      });
+    });
+    reskin();
+  }
+
+  function renderBar() {
+    var l = stats.lv[st.level];
+    cut($('score'), fill(phone ? T.shortScore : T.score, { l: LEVELS[st.level - 1].name, w: l.w, g: l.g }));
+    $('bar-name').hidden = phone && st.hud;
+    $('score').hidden = $('open-stats').hidden = $('settings').hidden = !st.hud;
+    $('open-help').hidden = !st.hud || phone;      // on a phone it is in the menu
+    cut($('hud'), st.hud ? T.hide : T.show);
+    $('grid').classList.toggle('bare', !st.hud);   // the eyes with translations go away with the rest
+    reskin();
+  }
+
+  function renderStats() {
+    var all = { g: 0, w: 0, t: [0, 0, 0, 0] }, cols = LEVELS.map(function (l) { return stats.lv[l.id]; });
+    cols.forEach(function (c) { all.g += c.g; all.w += c.w; c.t.forEach(function (n, i) { all.t[i] += n; }); });
+    cols = cols.concat(all);
+    var body = $('stat-rows'); body.textContent = '';
+    T.rows.forEach(function (name, i) {
+      var tr = el('tr'), th = el('th', '', name); th.scope = 'row'; tr.appendChild(th);
+      cols.forEach(function (c) { tr.appendChild(el('td', '', i === 0 ? c.g : i === 1 ? c.w : i === 2 ? (c.g ? Math.round(c.w / c.g * 100) + '%' : '-') : c.t[i - 3])); });
+      body.appendChild(tr);
+    });
+    $('run').textContent = fill(T.run, { a: stats.run, b: stats.best });
+  }
+
+  function render() {
+    renderBar(); renderSettings();
+
+    var grid = $('grid'); grid.textContent = '';
+    grid.style.setProperty('--cols', st.cols); grid.style.setProperty('--rows', st.cells.length / st.cols); grid.style.setProperty('--cw', st.cw.toFixed(2)); grid.style.setProperty('--fs', st.fs.toFixed(2));
+    grid.classList.toggle('small', st.small);
+    st.cells.forEach(function (cell, i) {
+      var w = cell.text, t = st.tried.filter(function (x) { return x.word === w; })[0];
+      var box = el('div', 'cell' + (DEV ? ' dev' : '')), b = el('button', 'word lit');
+      b.type = 'button'; b.id = 'c-' + i; b.dataset.word = w;
+      var name = el('span', 'name'); var text = el('span', 'text');
+      w.split('').forEach(function (c) { var i = el('i', '', c); i.style.setProperty('--em', em(c).toFixed(3)); text.appendChild(i); });
+      name.appendChild(text); b.setAttribute('aria-label', t ? fill(T.spoken, { w: w, n: t.hit, m: st.len }) : w); name.style.setProperty('--pad', phone && st.cols > 2 ? 0 : st.small ? cell.pad / 2 : cell.pad); b.appendChild(name);
+      if (t) {
+        b.classList.add(t.hit === st.len ? 'right' : 'tried'); b.disabled = true;
+      } else if (st.over) {
+        b.disabled = true;
+        if (w === st.secret) b.classList.add('was');
+      }
+      if (st.over && w === st.secret) box.classList.add('fill');
+      b.addEventListener('click', function (e) { e.stopPropagation(); if (held) { held = false; return; } guess(w); });
+      box.appendChild(b);
+      markable(box, w);
+            grid.appendChild(box);
+      if (st.marks[w]) drawMark(box, w, false);
+    });
+
+    var lines = $('lines'); lines.textContent = '';
+    st.tried.forEach(function (t, i) {
+      lines.appendChild(cut(el('li', 'n'), '0' + (i + 1)));
+      lines.appendChild(cut(el('li', 't'), fill(phone ? T.shortTried : T.tried, { w: t.word, n: t.hit, m: st.len })));
+    });
+    if (!st.over) {
+      lines.appendChild(cut(el('li', 'n'), '0' + (st.tried.length + 1)));
+      var x2 = el('li', 't'), cur = el('span', 'cur ch', '█'); cur.setAttribute('aria-hidden', 'true');
+      x2.appendChild(cur); lines.appendChild(x2);
+    }
+
+    lines.classList.toggle('more', st.extra);
+    $('result').classList.toggle('idle', !st.over && !st.note);
+    $('result').classList.toggle('note', !st.over && st.note);
+    $('next').hidden = !st.won;
+    var said = !st.over ? (st.note ? '>> try count overridden. attempt granted' : '') : st.won ? (phone ? '>> you are in' : '>> password correct. you are in') : '>> password was ' + st.secret;
+    if (said !== st.said) { st.said = said; cut($('verdict'), said); }
+    reskin();
+  }
+
+  function round() {
+    st.level = st.pickLevel || 1 + rand(LEVELS.length);
+    var size = LEVELS[st.level - 1].size, lens = LENGTHS.filter(function (n) { return size[n] && !(phone && n === 10 && size[n] > 14); });   // three columns of long words are too small on a phone
+    st.len = lens[rand(lens.length)];
+    var d = deal(st.lang, st.len, size[st.len]);
+    st.secret = d.secret; st.words = d.words; st.fakes = []; st.cells = []; st.cols = 0;
+    st.tried = []; st.marks = {}; st.extra = false; st.note = false; st.deal = (st.deal | 0) + 1; st.over = false; st.won = false;
+    arrange(); render(); $('scroll').scrollTop = 0;
+  }
+
+  // The lens. bend() says from which point the glass shows the picture at (x, y): near the rim from further out, more so
+  // towards the corners. at() is the reverse, where a point of the flat picture is seen. Straight lines drawn through at() bow
+  // outwards near the rim and stay straight in the middle.
+  var L = { W: 0, H: 0 }, back = null, skinJob = 0;
+  function bend(x, y) {
+    var u = x / L.W * 2 - 1, v = y / L.H * 2 - 1, au = Math.min(1.1, Math.abs(u)), av = Math.min(1.1, Math.abs(v));
+    var ex = Math.max(0, 1 - (1 - au) * L.W / 2 / L.band), ey = Math.max(0, 1 - (1 - av) * L.H / 2 / L.band);
+    return [Math.sign(u) * (L.bow * Math.pow(au, 13) * Math.pow(av, 2.5) + L.rim * ex * ex), Math.sign(v) * (L.bow * Math.pow(av, 13) * Math.pow(au, 2.5) + L.rim * ey * ey)];
+  }
+  function at(x, y) {
+    var px = x, py = y;
+    for (var i = 0; i < 16; i++) { var d = bend(px, py), ex = x - d[0] - px, ey = y - d[1] - py; px += ex * 0.6; py += ey * 0.6; if (Math.abs(ex) + Math.abs(ey) < 0.05) break; }
+    return [px, py];
+  }
+  function line(g, x0, y0, x1, y1, go) {
+    var n = Math.max(1, Math.ceil(Math.hypot(x1 - x0, y1 - y0) / 14));
+    for (var i = go ? 1 : 0; i <= n; i++) { var p = at(x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n); if (i || go) g.lineTo(p[0], p[1]); else g.moveTo(p[0], p[1]); }
+  }
+  // Rounded box; radii are given for the top and for the bottom corners.
+  function box(g, x, y, w, h, rt, rb) {
+    function arc(cx, cy, r, from) { for (var i = 1; i <= 8; i++) { var a = from + Math.PI / 2 * i / 8, p = at(cx + r * Math.cos(a), cy + r * Math.sin(a)); g.lineTo(p[0], p[1]); } }
+    line(g, x + rt, y, x + w - rt, y, false); if (rt) arc(x + w - rt, y + rt, rt, -Math.PI / 2);
+    line(g, x + w, y + rt, x + w, y + h - rb, true); if (rb) arc(x + w - rb, y + h - rb, rb, 0);
+    line(g, x + w - rb, y + h, x + rb, y + h, true); if (rb) arc(x + rb, y + h - rb, rb, Math.PI / 2);
+    line(g, x, y + h - rb, x, y + rt, true); if (rt) arc(x + rt, y + rt, rt, Math.PI);
+    g.closePath();
+  }
+  function canvas(c) {
+    var k = Math.min(2, window.devicePixelRatio || 1); c.width = Math.round(L.W * k); c.height = Math.round(L.H * k);
+    var g = c.getContext('2d'); g.setTransform(k, 0, 0, k, 0, 0); return g;
+  }
+  // The empty screen and the black border: drawn when the size or the color changes.
+  function lens() {
+    var W = $('glass').clientWidth, H = $('glass').clientHeight; if (!W || !H) return;
+    var small = W < 560, round = small ? 34 : 46, rgb = COLORS[st.color];
+    L = { W: W, H: H, bow: small ? 12 : 26, rim: small ? 6 : 11, band: small ? 22 : 40 };
+    back = document.createElement('canvas');
+    var g = canvas(back), glow = g.createRadialGradient(W / 2, H * 0.45, 0, W / 2, H * 0.45, Math.max(W, H) * 0.6);
+    g.beginPath(); box(g, 0, 0, W, H, round, round); g.clip();
+    g.fillStyle = 'rgb(' + rgb.split(',').map(function (v) { return Math.round(v * 0.045); }) + ')'; g.fillRect(0, 0, W, H);
+    glow.addColorStop(0, 'rgba(' + rgb + ', 0.055)'); glow.addColorStop(1, 'rgba(' + rgb + ', 0)'); g.fillStyle = glow; g.fillRect(0, 0, W, H);
+    g.strokeStyle = 'rgba(' + rgb + ', 0.055)'; g.lineWidth = 1; g.beginPath();
+    for (var y = 0.5; y < H; y += 4) line(g, 0, y, W, y, false);
+    g.stroke();
+    var r = canvas($('rim'));
+    r.fillStyle = '#000'; r.beginPath(); r.rect(-5, -5, W + 10, H + 10); box(r, 0, 0, W, H, round, round); r.fill('evenodd');
+    dirty = true; skin();
+  }
+  // Everything that bends with the glass: where the page has it, measured once when the layout changes. Scrolling only adds a shift.
+  var plan = null, dirty = true;
+  function measure() {
+    var win = $('win'), o = $('glass').getBoundingClientRect(), top = $('scroll').scrollTop, bits = [];
+    function rect(n) { var r = n.getBoundingClientRect(); return { x: r.left - o.left, y: r.top - o.top + top, w: r.width, h: r.height }; }
+    function all(q) { return [].slice.call(win.querySelectorAll(q)); }
+    if (plan) plan.bits.forEach(function (t) { if (t.now) { if (t.lit) t.n.style.removeProperty('--wb'); else t.n.style.transform = ''; } });
+    all('.ch, .text, .eye, .lit').forEach(function (n) {
+      var r = rect(n); if (!r.w) return;
+      r.n = n; r.now = ''; r.lit = n.classList.contains('lit');
+      bits.push(r);
+    });
+    var res = $('result');
+    plan = {
+      bits: bits, win: rect(win), bar: rect($('bar')), log: rect($('log')), head: rect($('log').firstElementChild), res: rect(res),
+      kind: res.classList.contains('idle') ? '' : res.classList.contains('note') ? 'note' : 'full', next: rect($('next')),
+      tools: all('.tools button').map(rect), pads: all('#color, #reboot, .seg').map(rect),
+      full: all('.word.right, .word.was').map(rect), on: all('.seg button[aria-pressed="true"]').map(function (n) { var r = rect(n); r.seg = rect(n.parentNode); return r; }), may: all('.seg button.now').map(rect)
+    };
+    dirty = false;
+  }
+  // Tilt and shift of one piece: the flat piece that lies closest to its bent picture. Pieces the glass does not touch stay sharp.
+  function tilt(t, top) {
+    var x = t.x + t.w / 2, y = t.y - top + t.h / 2, w = t.w / 2, h = t.h / 2, s = '';
+    if (y + h > -40 && y - h < L.H + 40) {
+      var far = bend(x < L.W / 2 ? x - w : x + w, y < L.H / 2 ? y - h : y + h);
+      if (Math.abs(far[0]) + Math.abs(far[1]) > 0.3) {
+        var mx = 0, my = 0, a = 0, b = 0, c = 0, d = 0;
+        for (var i = -1; i <= 1; i++) for (var j = -1; j <= 1; j++) { var p = at(x + i * w, y + j * h); mx += p[0]; my += p[1]; a += i * p[0]; b += i * p[1]; c += j * p[0]; d += j * p[1]; }
+        // A piece that is only shifted goes by whole pixels: a pixel font tilted by a hair loses its even strokes.
+        a /= 6; b /= 6; c /= 6; d /= 6; mx = mx / 9 - x; my = my / 9 - y;
+        if (Math.max(Math.abs(a - w), Math.abs(b), Math.abs(c), Math.abs(d - h)) < 0.6) { if (Math.round(mx) || Math.round(my)) s = 'matrix(1,0,0,1,' + Math.round(mx) + ',' + Math.round(my) + ')'; }
+        else s = 'matrix(' + [a / w, b / w, c / h, d / h, mx, my].map(function (v) { return v.toFixed(4); }).join(',') + ')';
+      }
+    }
+    if (s === t.now) return;
+    t.now = s;
+    if (t.lit) { if (s) t.n.style.setProperty('--wb', s); else t.n.style.removeProperty('--wb'); }
+    else t.n.style.transform = s;
+  }
+  function skin() {
+    if (skinJob) { cancelAnimationFrame(skinJob); skinJob = 0; }
+    if (!back) return;
+    if (dirty) measure();
+    var c = $('skin'), f = $('frame'); if (c.width !== back.width || c.height !== back.height) { canvas(c); canvas(f); }
+    var g = c.getContext('2d'), e = f.getContext('2d'), k = back.width / L.W, rgb = COLORS[st.color], ink = 'rgb(' + rgb + ')', dark = '#0b0803', top = $('scroll').scrollTop;
+    g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, c.width, c.height); g.drawImage(back, 0, 0); g.setTransform(k, 0, 0, k, 0, 0);
+    e.setTransform(1, 0, 0, 1, 0, 0); e.clearRect(0, 0, c.width, c.height); e.setTransform(k, 0, 0, k, 0, 0);
+    if ($('win').classList.contains('off')) return;
+    var R = L.W < 560 ? 24 : 28, r = L.W < 560 ? 10 : 12, w = plan.win, b = plan.bar, l = plan.log, h = plan.head, v = plan.res;
+    function edge(q, rad, color) { if (!q.w) return; g.strokeStyle = color; g.beginPath(); box(g, q.x + 0.5, q.y - top + 0.5, q.w - 1, q.h - 1, rad, rad); g.stroke(); }
+    function fill(x, y, w, h, rt, rb, color) { g.fillStyle = color; g.beginPath(); box(g, x, y - top, w, h, rt, rb); g.fill(); }
+    var line1 = 'rgba(' + rgb + ', 0.42)';
+    fill(w.x + 0.75, w.y + 0.75, w.w - 1.5, b.h + 0.75, R, 0, ink);
+    e.strokeStyle = ink; e.lineWidth = 1.5; e.beginPath(); box(e, w.x + 0.75, w.y - top + 0.75, w.w - 1.5, w.h - 1.5, R, R); e.stroke();
+    g.lineWidth = 1; g.strokeStyle = line1;
+    if (h.h) {
+      fill(l.x + 0.5, l.y + 0.5, l.w - 1, h.h, 18, 0, 'rgba(' + rgb + ', 0.1)');
+      g.beginPath(); line(g, l.x + 0.5, h.y - top + h.h - 0.5, l.x + l.w - 0.5, h.y - top + h.h - 0.5, false); g.stroke();
+    }
+    edge(l, 18, line1);
+    if (plan.kind === 'note') { g.beginPath(); line(g, l.x + 0.5, v.y - top + 0.5, l.x + l.w - 0.5, v.y - top + 0.5, false); g.stroke(); }
+    if (plan.kind === 'full') {
+      fill(l.x + 0.5, v.y, l.w - 1, v.h, 0, 18, ink);
+      if (plan.next.w) { g.strokeStyle = dark; g.lineWidth = 2; g.beginPath(); line(g, plan.next.x + 1, v.y - top, plan.next.x + 1, v.y - top + v.h, false); g.stroke(); g.lineWidth = 1; }
+    }
+    plan.tools.forEach(function (q) { edge(q, r, dark); });
+    plan.full.forEach(function (q) { fill(q.x, q.y, q.w, q.h, r, r, ink); });
+    plan.on.forEach(function (q) {
+      if (!q.w) return;
+      g.save(); g.beginPath(); box(g, q.seg.x + 0.5, q.seg.y - top + 0.5, q.seg.w - 1, q.seg.h - 1, r, r); g.clip(); fill(q.x, q.y - 1, q.w, q.h + 2, 0, 0, ink); g.restore();
+    });
+    plan.may.forEach(function (q) { if (q.w) fill(q.x, q.y + q.h - 3, q.w, 3, 0, 0, 'rgba(' + rgb + ', 0.68)'); });
+    plan.pads.forEach(function (q) { edge(q, r, line1); });
+    plan.bits.forEach(function (t) { tilt(t, top); });
+  }
+  function reskin() { dirty = true; if (!skinJob) skinJob = requestAnimationFrame(skin); }
+  function slide() { if (!skinJob) skinJob = requestAnimationFrame(skin); }
+
+  // Interference of an old TV set: the picture ripples line by line and gets snow and a light bar rolling down.
+  // The frame of the terminal stays still. The callback runs when the picture is calm again.
+  function interfere(done) {
+    var deal = st.deal, last = 550, t0 = performance.now(), before = 0;
+    if (calm) { done(); return; }
+    var snow = $('snow'), pen = snow.getContext('2d'), img = pen.createImageData(snow.width, snow.height), rgb = COLORS[st.color].split(',').map(Number);
+    var wave = $('wave'), push = $('push');
+    $('win').classList.add('noisy'); $('sheet').classList.add('noisy');
+    (function step(now) {
+      var p = Math.min(1, Math.max(0, (now - t0) / last)), live = st.deal === deal;
+      if (p >= 1 || !live) { $('win').classList.remove('noisy'); $('sheet').classList.remove('noisy'); push.setAttribute('scale', 0); if (live && !st.over) done(); return; }
+      requestAnimationFrame(step);
+      if (now - before < 38) return;
+      before = now;
+      var power = Math.sin(Math.PI * Math.pow(p, 0.8)) * (0.65 + Math.random() * 0.35);
+      wave.setAttribute('seed', 1 + rand(900));
+      push.setAttribute('scale', (power * 26).toFixed(1));
+      for (var i = 0; i < img.data.length; i += 4) {
+        img.data[i] = rgb[0]; img.data[i + 1] = rgb[1]; img.data[i + 2] = rgb[2]; img.data[i + 3] = Math.random() < 0.3 ? Math.random() * 85 * power : 0;
+      }
+      pen.putImageData(img, 0, 0);
+      $('roll').style.top = (p * 125 - 25) + '%';
+    })(t0);
+  }
+
+  function guess(word) {
+    if (st.phase !== 'play' || st.over) return;
+    if (st.tried.some(function (t) { return t.word === word; })) return;
+    var hit = same(word, st.secret);
+    st.tried.push({ word: word, hit: hit });
+    if (hit === st.len) { st.over = true; st.won = true; }
+    else if (st.tried.length >= TRIES + (st.extra ? 1 : 0)) { st.over = true; st.won = false; }
+    // Two zeros in a row leave almost pure luck, so the terminal overrides the try count and gives one more attempt.
+    // Only for a fair second choice: both are words and they differ in every position, since after a zero any word that
+    // shares a letter in its place with the first one could be ruled out.
+    var glitch = !st.over && st.tried.length === 2 && st.tried.every(function (t) { return t.hit === 0 && st.words.indexOf(t.word) >= 0; }) &&
+      same(st.tried[0].word, st.tried[1].word) === 0;
+    if (glitch) st.extra = true;
+    if (st.over) count();
+    render();
+    if (glitch) interfere(function () { st.note = true; render(); });
+    if (!st.over) return;
+    $('result').scrollIntoView({ block: 'nearest' });
+    if (st.won) $('next').focus({ preventScroll: true }); else lose();
+  }
+
+  // ---------- the tube ----------
+  // Every step waits for its animation or timer. A click or a key makes the current sequence run to its end at once.
+  var skip = false, live = [];
+  function wait(ms) {
+    if (skip) return Promise.resolve();
+    return new Promise(function (ok) {
+      var job = { finish: function () { clearTimeout(id); done(); } };
+      function done() { live = live.filter(function (x) { return x !== job; }); ok(); }
+      var id = setTimeout(done, ms); live.push(job);
+    });
+  }
+  function move(node, frames, ms, ease) {
+    var a = node.animate(frames, { duration: skip || calm ? 1 : ms, easing: ease || 'linear', fill: 'forwards' });
+    live.push(a);
+    return a.finished.then(function () {
+      live = live.filter(function (x) { return x !== a; });
+      var last = frames[frames.length - 1];
+      for (var k in last) node.style[k] = last[k];
+      a.cancel();
+    });
+  }
+  function hurry() { skip = true; live.slice().forEach(function (x) { x.finish(); }); }
+
+  // Monitor on: a dot, the dot stretches into a line, the line parts up and down.
+  async function powerOn() {
+    await move($('beam'), [{ transform: 'scaleX(0.004)', opacity: 0 }, { transform: 'scaleX(0.007)', opacity: 1 }], 160);
+    await wait(170);
+    await move($('beam'), [{ transform: 'scaleX(0.007)', opacity: 1 }, { transform: 'scaleX(1)', opacity: 1 }], 280, 'cubic-bezier(.5,0,.2,1)');
+    await wait(50);
+    $('flash').style.opacity = calm ? 0 : 0.4;
+    await Promise.all([
+      move($('up'), [{ transform: 'scaleY(1)' }, { transform: 'scaleY(0)' }], 340, 'cubic-bezier(.4,0,.2,1)'),
+      move($('down'), [{ transform: 'scaleY(1)' }, { transform: 'scaleY(0)' }], 340, 'cubic-bezier(.4,0,.2,1)'),
+      move($('beam'), [{ transform: 'scale(1, 1)', opacity: 1 }, { transform: 'scale(1, 40)', opacity: 0 }], 260, 'ease-out'),
+      move($('flash'), [{ opacity: calm ? 0 : 0.4 }, { opacity: 0 }], 620, 'ease-out')
+    ]);
+  }
+  // Monitor off: the same steps backwards.
+  async function powerOff() {
+    $('beam').style.transform = 'scale(1, 1)';
+    await Promise.all([
+      move($('up'), [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], 230, 'cubic-bezier(.6,0,.8,.4)'),
+      move($('down'), [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], 230, 'cubic-bezier(.6,0,.8,.4)'),
+      move($('beam'), [{ opacity: 0 }, { opacity: 0, offset: 0.6 }, { opacity: 1 }], 230)
+    ]);
+    await move($('beam'), [{ transform: 'scaleX(1)', opacity: 1 }, { transform: 'scaleX(0.007)', opacity: 1 }], 260, 'cubic-bezier(.5,0,.2,1)');
+    await wait(130);
+    await move($('beam'), [{ transform: 'scaleX(0.007)', opacity: 1 }, { transform: 'scaleX(0.002)', opacity: 0 }], 300);
+  }
+
+  // The phrase is one line, or two where one would be too small to read.
+  function phrase(parts, full) {
+    var lines = window.innerWidth < 700 ? parts : [parts.join(' ')];
+    var say = $('say'); say.textContent = '';
+    say.style.setProperty('--fit', Math.max.apply(null, lines.map(function (l) { return l.length; })) + 2);
+    var cur = el('b');
+    var rows = lines.map(function (l) { var d = el('div'); if (full) l.split('').forEach(function (c) { d.appendChild(el('i', '', c === ' ' ? '\u00a0' : c)); }); say.appendChild(d); return d; });
+    rows[full ? rows.length - 1 : 0].appendChild(cur);
+    $('aloud').textContent = parts.join(' ');
+    return { lines: lines, rows: rows, cur: cur };
+  }
+  async function blink(cur, times) {
+    for (var i = 0; i < times; i++) {
+      cur.style.opacity = 1; await wait(330);
+      cur.style.opacity = 0; await wait(270);
+    }
+    cur.style.opacity = 1;
+  }
+  var STEP = 46;
+  async function type(p) {
+    for (var r = 0; r < p.lines.length; r++) {
+      p.rows[r].appendChild(p.cur);
+      for (var k = 0; k < p.lines[r].length; k++) {
+        var c = p.lines[r][k], i = el('i', '', c === ' ' ? '\u00a0' : c);
+        p.rows[r].insertBefore(i, p.cur);
+        if (!calm && !skip) { move(i, [{ transform: 'translateX(0.75em)', opacity: 0.2 }, { transform: 'translateX(0)', opacity: 1 }], 110, 'ease-out'); await wait(STEP); }
+      }
+      await wait(r < p.lines.length - 1 ? 260 : 0);
+    }
+  }
+  // The whole phrase runs back into the cursor within the given time, however long it is.
+  async function untype(p, ms) {
+    var letters = [].slice.call($('say').querySelectorAll('i')).reverse(), n = letters.length, k = 0, t0 = performance.now();
+    while (k < n) {
+      var part = skip || calm ? 1 : Math.min(1, (performance.now() - t0) / ms), upto = Math.floor(n * part);
+      while (k < upto) { var row = letters[k].parentNode; if (p.cur.parentNode !== row) row.appendChild(p.cur); letters[k++].remove(); }
+      if (k < n) await wait(12);
+    }
+    p.rows[0].appendChild(p.cur);
+  }
+
+  function cover() { st.phase = 'anim'; $('tube').hidden = false; $('win').classList.add('off'); dirty = true; skin(); }
+  function reveal() { $('win').classList.remove('off'); dirty = true; skin(); }
+  function play() { $('say').textContent = ''; $('tube').hidden = true; st.phase = 'play'; skip = false; }
+
+  // The very first start: the rules, typed line by line. They stay until a click or a key.
+  var touch = window.matchMedia && matchMedia('(pointer: coarse)').matches;
+  function rules() { return T.guide.concat(touch ? T.touch : T.mouse); }
+  async function teach() {
+    var box = $('guide'), text = rules();
+    $('say').textContent = ''; box.textContent = ''; box.hidden = false;
+    var rows = text.map(function (t) { var p = el('p'); p.appendChild(el('span')); p.appendChild(el('span', 'rest', t)); box.appendChild(p); return p; });
+    var go = el('p', 'go'); go.appendChild(el('span', '', touch ? T.tap : T.anyKey)); box.appendChild(go);
+    $('aloud').textContent = text.join('. ');
+    for (var i = 0; i < rows.length; i++) {
+      var t0 = performance.now(), n = 0;
+      rows[i].className = 'on';
+      while (n < text[i].length) {
+        n = skip || calm ? text[i].length : Math.min(text[i].length, Math.floor((performance.now() - t0) / 16) + 1);
+        rows[i].firstChild.textContent = text[i].slice(0, n); rows[i].lastChild.textContent = text[i].slice(n);
+        await wait(16);
+      }
+      await wait(260);
+    }
+    go.classList.add('on'); skip = false;
+    var beat = calm ? 0 : setInterval(function () { go.classList.toggle('dark'); }, 550);
+    await new Promise(function (ok) { live.push({ finish: function () { live = []; ok(); } }); });
+    clearInterval(beat); box.hidden = true; saved.seen = 1; keep();
+  }
+
+  // First opening of the page: monitor, cursor, phrase, game.
+  async function hello(rules) {
+    skip = false; cover(); round();
+    await wait(350);
+    await powerOn();
+    var p = phrase(HELLO, false);
+    await blink(p.cur, 3);
+    await type(p);
+    await wait(900);
+    if (rules || !saved.seen) await teach();
+    reveal(); play();
+  }
+  // Next round: the monitor comes on with the game already on the screen.
+  async function again() {
+    round(); reveal();
+    await wait(450);
+    await powerOn();
+    play();
+  }
+  // Loss: the password stays on the screen for a moment, then the phrase, the cursor, the monitor goes off and on again.
+  async function lose() {
+    st.phase = 'hold'; skip = false;
+    await wait(2000);
+        skip = false; cover();
+    var p = phrase(FAILED, true);
+    await wait(2000);
+    await untype(p, 1000);
+    await wait(300); p.cur.style.opacity = 0; await wait(270); p.cur.style.opacity = 1; await wait(270);
+    $('say').textContent = '';
+    await powerOff();
+    await again();
+  }
+  async function next() {
+    if (st.phase !== 'play' || !st.won) return;
+    skip = false; st.phase = 'anim'; $('tube').hidden = false;
+    await powerOff();
+    await again();
+  }
+
+  // ---------- controls ----------
+  [].forEach.call(document.querySelectorAll('[data-cut]'), function (n) { cut(n, n.textContent); if (n.tagName === 'BUTTON') n.classList.add('lit'); });
+  $('hud').classList.add('lit');
+  function choose(id, items, get, set) {
+    items.forEach(function (x) {
+      var b = cut(el('button', 'lit'), x[1]); b.type = 'button'; b.dataset.v = x[0]; b.id = id + '-' + x[0];
+      b.addEventListener('click', function (e) {
+        e.stopPropagation();
+        if (st.phase === 'anim' || get() === x[0]) return;
+        set(x[0]); keep();
+        if (st.phase === 'play') round(); else renderSettings();   // after a loss the choice waits for the next round
+      });
+      $(id).appendChild(b);
+    });
+  }
+  choose('level', [[0, T.random]].concat(LEVELS.map(function (l) { return [l.id, l.name]; })),
+    function () { return st.pickLevel; }, function (v) { st.pickLevel = v; saved.pickLevel = v; });
+    // On a phone the settings move into the window with the statistics, which becomes the menu.
+  var narrow = matchMedia('(max-width: 560px)');
+  function rebuild() {
+    phone = narrow.matches;
+    (phone ? $('menu') : $('page')).appendChild($('settings'));
+    cut($('open-stats'), phone ? T.menu : T.stats); $('stats-title').textContent = phone ? T.menu : T.stats; $('menu-help').hidden = !phone;
+    if (st.words.length) { arrange(); render(); }
+  }
+  narrow.addEventListener('change', rebuild);
+  // Statistics window and the reset, which asks once more and changes its mind after three seconds.
+  var sure = 0;
+  function calmReset() { clearTimeout(sure); sure = 0; $('reset').textContent = T.reset; $('reset').classList.remove('sure'); }
+  $('open-stats').addEventListener('click', function (e) {
+    e.stopPropagation();
+    if (st.phase !== 'play') return;
+    calmReset(); renderStats(); $('stats').showModal(); $('close-stats').focus();
+  });
+  $('close-stats').addEventListener('click', function () { $('stats').close(); });
+  $('stats').addEventListener('click', function (e) { if (e.target === $('stats')) $('stats').close(); });
+  $('stats').addEventListener('close', calmReset);
+  $('reset').addEventListener('click', function () {
+    if (!sure) { $('reset').textContent = T.sure; $('reset').classList.add('sure'); sure = setTimeout(calmReset, 3000); return; }
+    calmReset(); stats = blank(); saved.stats = stats; keep(); renderStats(); renderBar();
+  });
+  // The rules once more, with an example.
+  function help(e) {
+    e.stopPropagation();
+    if (st.phase !== 'play') return;
+    $('stats').close();
+    var list = $('rules'), r = rules(); list.textContent = '';
+    r.slice(0, 2).concat(T.example, r.slice(2), T.more).forEach(function (t) { list.appendChild(el('li', '', t)); });
+    $('help').showModal(); $('close-help').focus();
+  }
+  $('open-help').setAttribute('aria-label', T.how);
+  $('open-help').addEventListener('click', help); $('menu-help').addEventListener('click', help);
+  $('close-help').addEventListener('click', function () { $('help').close(); });
+  $('help').addEventListener('click', function (e) { if (e.target === $('help')) $('help').close(); });
+  $('hud').addEventListener('click', function (e) {
+    e.stopPropagation();
+    if (st.phase === 'anim') return;
+    st.hud = !st.hud; saved.hud = st.hud ? 1 : 0; keep(); renderBar();
+  });
+  $('next').addEventListener('click', function (e) { e.stopPropagation(); next(); });
+  $('color').addEventListener('click', function (e) {
+    e.stopPropagation();
+    st.color = (st.color + 1) % COLORS.length; saved.rgb = COLORS[st.color]; delete saved.color; keep(); paint(); lens();
+  });
+    document.addEventListener('click', function () { if (st.phase !== 'play') hurry(); });
+  document.addEventListener('keydown', function (e) {
+    if (st.phase === 'play' || e.repeat || e.ctrlKey || e.metaKey || e.altKey || ['Tab', 'Shift'].indexOf(e.key) >= 0) return;
+    if (st.phase === 'hold' && e.target.closest && e.target.closest('button')) return;
+    e.preventDefault(); hurry();
+  });
+  new ResizeObserver(function () {
+    if (!st.words.length) return;
+    var small = st.small, cw = st.cw;
+    if (arrange() || small !== st.small || Math.abs(cw - st.cw) > 0.05) render();
+  }).observe($('grid'));
+
+    var later = 0;
+  new ResizeObserver(function () { clearTimeout(later); later = setTimeout(lens, 80); }).observe($('glass'));
+  var follow = new ResizeObserver(reskin); follow.observe($('win')); follow.observe($('log')); follow.observe($('bar'));
+  $('scroll').addEventListener('scroll', slide, { passive: true });
+  if (!calm) setInterval(function () { var c = $('lines').querySelector('.cur'); if (c && st.phase === 'play' && !document.hidden) c.classList.toggle('dark'); }, 550);
+  rebuild(); paint(); lens(); hello();
+  document.fonts.load("18px '" + FONT.name + "'", 'AW').then(function () { widths = {}; if (st.words.length) render(); });
+})();
+</script>
+<script data-goatcounter="https://atitov-game.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body></html>
